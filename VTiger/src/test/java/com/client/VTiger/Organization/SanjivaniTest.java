@@ -20,6 +20,7 @@ public class SanjivaniTest {
 		public void myMethod() {
 			System.out.println("Hello Everyone");
 		}
-
+		
+		
 
 }

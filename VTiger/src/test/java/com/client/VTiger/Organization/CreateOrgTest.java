@@ -1,31 +1,24 @@
 package com.client.VTiger.Organization;
 
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.Client.VTiger.genericUtility.BaseClass;
+import com.clientName.VTiger.ObjectRepository.NewOrganization;
+import com.clientName.VTiger.ObjectRepository.OrganizationPage;
 
 public class CreateOrgTest extends BaseClass
 {
 	@Test
-	public void createOrgTest()
+	public void createOrgTest() throws InterruptedException
 	{
 		System.out.println("create org test method");
-		Assert.fail();
+		hp.getOrgBtn().click();
+		OrganizationPage orgObj=new OrganizationPage(driver);
+		orgObj.getCreateOrgBtn().click();
+		NewOrganization newOrg=new NewOrganization(driver);
+		newOrg.getOrganizationName().sendKeys("Tek Pyramid");
+		Thread.sleep(1000);
+		
 	}
-	@Test(enabled = false)
-	public void updateOrgTest()
-	{
-		System.out.println("update org test method");
-	}
-	@Test(dependsOnMethods = "createOrgTest")
-	public void getOrgTest()
-	{
-		System.out.println("get org test method");
-	}
-	@Test
-	public void deleteOrgTest()
-	{
-		System.out.println("delete org test method");
-	}
+	
 }

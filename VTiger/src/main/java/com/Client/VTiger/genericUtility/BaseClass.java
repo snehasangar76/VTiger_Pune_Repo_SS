@@ -19,7 +19,9 @@ import com.clientName.VTiger.ObjectRepository.LoginPage;
 public class BaseClass 
 {
 	public WebDriver driver;
+	public static WebDriver sdriver;
 	public Homepage hp;
+	public WebDriverUtility webUtil=new WebDriverUtility();
 	FileUtility fu=new FileUtility();
 	
 @BeforeSuite
@@ -48,8 +50,8 @@ public void bcConfigM()
 	}else {
 		driver = new FirefoxDriver();
 	}
-	
-	driver.manage().window().maximize();
+	sdriver=driver;
+	webUtil.maximizeWindow(driver);
 	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 	driver.get(fu.getDataFromProperty("url"));
 }

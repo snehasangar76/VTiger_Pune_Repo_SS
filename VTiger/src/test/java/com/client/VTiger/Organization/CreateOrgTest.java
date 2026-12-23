@@ -1,8 +1,14 @@
 package com.client.VTiger.Organization;
 
+import java.util.Set;
+
+import org.jspecify.annotations.Nullable;
+import org.openqa.selenium.By;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.Client.VTiger.genericUtility.BaseClass;
+import com.Client.VTiger.genericUtility.WebDriverUtility;
 import com.clientName.VTiger.ObjectRepository.NewOrganization;
 import com.clientName.VTiger.ObjectRepository.OrganizationPage;
 
@@ -16,9 +22,22 @@ public class CreateOrgTest extends BaseClass
 		OrganizationPage orgObj=new OrganizationPage(driver);
 		orgObj.getCreateOrgBtn().click();
 		NewOrganization newOrg=new NewOrganization(driver);
+		driver.findElement(By.id("abcvghjllljhfd"));
 		newOrg.getOrganizationName().sendKeys("Tek Pyramid");
 		Thread.sleep(1000);
 		
+	}
+	
+	@Test
+	public void getOrg()
+	{
+		String a="pyramid";
+		String b="PYramid";
+		
+		Assert.assertEquals(a,b);
+		
+		System.out.println("2nd testcase");
+		System.out.println("TE Update");
 	}
 	
 }

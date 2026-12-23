@@ -37,7 +37,12 @@ public class CreateOrgTest extends BaseClass
 		Assert.assertEquals(a,b);
 		
 		System.out.println("2nd testcase");
+
 		System.out.println("TE Update");
+
+		System.out.println("TE1 update");
+		System.out.println("VG");
+
 	}
 	
 }
